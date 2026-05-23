@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: #fff;
+}
+
+/* ——— Страница с макетом ——— */
+.page-wrap {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+}
+
+.page {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Меню поверх шапки макета (координаты из SVG 1920px) */
+.design-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-band-height, 3.91%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.design-nav a {
+    position: absolute;
+    pointer-events: auto;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.design-nav a:focus-visible {
+    outline: 2px solid #bb6d61;
+    outline-offset: 2px;
+}
+
+.design-nav__about {
+    left: 21.2%;
+    width: 10.8%;
+}
+
+.design-nav__uslugi {
+    left: 32%;
+    width: 9.3%;
+}
+
+.design-nav__ceni {
+    left: 41.3%;
+    width: 8.4%;
+}
+
+.design-nav__otzivi {
+    left: 49.7%;
+    width: 10.3%;
+}
+
+.design-nav__contacts {
+    left: 60%;
+    width: 15.5%;
+}
+
+body[data-page="home"] {
+    --nav-band-height: 3.91%;
+}
+
+body[data-page="home"] .design-nav a {
+    top: 28%;
+    height: 55%;
+}
+
+body[data-page="uslugi"] {
+    --nav-band-height: 8.72%;
+}
+
+body[data-page="uslugi"] .design-nav a {
+    top: 38%;
+    height: 45%;
+}
+
+body[data-page="ceni"] {
+    --nav-band-height: 8.05%;
+}
+
+body[data-page="ceni"] .design-nav a {
+    top: 42%;
+    height: 42%;
+}
+
+body[data-page="otzivi"] {
+    --nav-band-height: 4.72%;
+}
+
+body[data-page="otzivi"] .design-nav a {
+    top: 32%;
+    height: 50%;
+}
+
+/* Кликабельные зоны в контенте (главная) */
+.hotspot {
+    position: absolute;
+    z-index: 10;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+.hotspot:focus-visible {
+    outline: 3px solid #bb6d61;
+    outline-offset: 2px;
+}
+
+.hotspot--services-1 {
+    left: 6.25%;
+    top: 25%;
+    width: 25.5%;
+    height: 7.4%;
+}
+
+.hotspot--services-2 {
+    left: 37.24%;
+    top: 25%;
+    width: 25.5%;
+    height: 7.4%;
+}
+
+.hotspot--services-3 {
+    left: 68.23%;
+    top: 25%;
+    width: 25.5%;
+    height: 7.4%;
+}
+
+.hotspot--prices-cta {
+    left: 6.25%;
+    top: 81.2%;
+    width: 87.4%;
+    height: 9.7%;
+    border-radius: 75px;
+}
+
+.page-anchor {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    scroll-margin-top: 4.5rem;
+}
+
+.page-anchor--about {
+    top: 21.5%;
+}
+
+.page-anchor--contacts {
+    top: 93%;
+}
+
+/* Бегущая строка на чёрной полосе макета */
+.ticker {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    z-index: 15;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.ticker__track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: ticker-run 32s linear infinite;
+    will-change: transform;
+}
+
+.ticker__piece {
+    flex-shrink: 0;
+    display: block;
+    height: 100%;
+    width: auto;
+    border: none;
+    pointer-events: none;
+}
+
+@keyframes ticker-run {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+        animation: none;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .ticker__piece:last-child {
+        display: none;
+    }
+}
+
+/* Липкое меню при прокрутке */
+.sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    padding: 0.65rem 1rem;
+    background: #f5efef;
+    border-bottom: 1px solid rgba(187, 109, 97, 0.3);
+    box-shadow: 0 4px 20px rgba(44, 36, 36, 0.1);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sticky-nav.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sticky-nav[hidden] {
+    display: flex;
+}
+
+.sticky-nav a {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2c2424;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sticky-nav a:hover {
+    background: rgba(187, 109, 97, 0.15);
+    color: #a35a4f;
+}
+
+.sticky-nav a.is-active {
+    background: #bb6d61;
+    color: #fff;
+}
+
+@media (min-width: 640px) {
+    .sticky-nav a {
+        font-size: 0.85rem;
+        padding: 0.45rem 0.9rem;
+    }
+}
